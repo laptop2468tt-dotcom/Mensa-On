@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menas On | المنصة الأقوى في الرياضيات بواسطة الأستاذ محمود</title>
+    <style>
+        :root {
+            --bg-dark: #060214;
+            --primary-purple: #7b1fa2;
+            --neon-glow: #00f2fe;
+            --neon-pink: #ff007f;
+            --neon-yellow: #ccff00;
+            --text-light: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Particles Background Engine */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Dynamic Page View System */
+        .page-view {
+            display: none;
+            min-height: 90vh;
+            animation: ultraFade 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes ultraFade {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Luxury Header/Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: rgba(6, 2, 20, 0.85);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-glow), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+        }
+
+        /* Ultimate Neon Button */
+        .btn-join {
+            background: linear-gradient(45deg, var(--primary-purple), var(--neon-pink));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(123, 31, 162, 0.5);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-join:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.8), 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Cinematic Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            position: relative;
+        }
+        .hero-content { max-width: 60%; }
+        .hero-badge {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid var(--neon-glow);
+            color: var(--neon-glow);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(0,242,254,0.4);
+        }
+        .hero-title { font-size: 4rem; font-weight: 900; margin-bottom: 25px; line-height: 1.2; }
+        .hero-title span { 
+            background: linear-gradient(90deg, var(--neon-yellow), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-desc { font-size: 1.25rem; color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.7; }
+
+        /* Floating 3D Avatar/Graphics */
+        .avatar-box {
+            font-size: 10rem;
+            filter: drop-shadow(0 0 35px var(--primary-purple));
+            animation: masterFloat 4s infinite ease-in-out;
+        }
+
+        /* Glassmorphism Luxury Forms */
+        .form-container {
+            max-width: 550px;
+            margin: 80px auto;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: 32px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+            backdrop-filter: blur(25px);
+        }
+        .form-title { font-size: 2.3rem; font-weight: 900; margin-bottom: 30px; text-align: center; }
+        .form-title span { color: var(--neon-glow); }
+        .form-group { margin-bottom: 25px; text-align: right; }
+        .form-group label { display: block; margin-bottom: 10px; color: rgba(255,255,255,0.9); font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            color: white;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--neon-glow);
+            outline: none;
+            box-shadow: 0 0 15px rgba(0,242,254,0.4);
+        }
+
+        /* Elite Price Tag */
+        .price-tag {
+            background: rgba(204, 255, 0, 0.07);
+            border: 2px dashed var(--neon-yellow);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--neon-yellow);
+            margin-bottom: 35px;
+            text-shadow: 0 0 15px rgba(204,255,0,0.4);
+        }
+
+        /* Interactive Sandbox */
+        .section-container { padding: 80px 8%; text-align: center; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 15px; font-weight: 800; }
+        .bubble-box {
+            height: 220px; background: rgba(0,0,0,0.3); border-radius: 24px;
+            margin: 35px 0; display: flex; justify-content: center; align-items: center; gap: 30px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+        .interactive-bubble {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), var(--neon-pink));
+            box-shadow: 0 0 25px var(--neon-pink), inset 0 0 10px rgba(255,255,255,0.4);
+            display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.4rem; cursor: pointer;
+            transition: all 0.1s ease;
+            animation: masterFloat 3.5s infinite ease-in-out;
+        }
+        .interactive-bubble.popped { animation: popExplosion 0.25s forwards ease-out; pointer-events: none; }
+
+        /* Signature Mahmoud Badge */
+        .mahmoud-signature-card {
+            background: linear-gradient(135deg, rgba(123,31,162,0.1), rgba(255,0,127,0.05));
+            border: 1px solid var(--neon-pink);
+            padding: 40px;
+            border-radius: 32px;
+            max-width: 900px;
+            margin: 60px auto;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(255,0,127,0.15);
+        }
+
+        /* Keyframes */
+        @keyframes masterFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(3deg); } }
+        @keyframes popExplosion { 0% { transform: scale(1); filter: brightness(2); } 100% { transform: scale(0); opacity: 0; } }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column-reverse; text-align: center; gap: 40px; }
+            .hero-content { max-width: 100%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mathematical Matrix Background Canvas -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <div class="logo" onclick="showPage('home')">Menas On</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">الرئيسية المضيئة</a></li>
+            <li><a onclick="showPage('register')">بوابة العباقرة (تسجيل)</a></li>
+            <li><a onclick="showPage('subscribe')">تفعيل الاشتراك (100ج)</a></li>
+        </ul>
+        <button class="btn-join" onclick="showPage('register')">انضم الآن مجاناً</button>
+    </nav>
+
+    <!-- PAGE 1: ULTIMATE HOME PAGE -->
+    <div id="home" class="page-view active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">⚡ موقع الويب رقم #1 في التعليم الرقمي</div>
+                <h1 class="hero-title">امتداد العبقرية والتفوق<br>بواسطة الأستاذ <span>محمود 👑</span></h1>
+                <p class="hero-desc">مرحباً بك في أفضل تجربة بصرية ورياضية على الإنترنت بالكامل! هنا ندمج حركة الفيزياء والـ Math Bubbles الحية بالذكاء البرمجي لتجعل مادة الرياضيات متعتك الأولى للثانوية العامة.</p>
+                <button class="btn-join" style="padding: 18px 45px; font-size: 1.15rem;" onclick="showPage('subscribe')">اشترك وامتلك القوة الآن</button>
+            </div>
+            <div class="avatar-box">👨‍🏫</div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-header">
+                <h2>🎈 نظام بابلز الذكاء الرياضي المطور</h2>
+                <p>اضغط لتفجير الرموز واستمع إلى رنين النجاح والتأثيرات النيونية الفخمة</p>
+            </div>
+            <div class="bubble-box">
+                <div class="interactive-bubble" onclick="popMe(this)">𝝿</div>
+                <div class="interactive-bubble" style="animation-delay: 0.4s;" onclick="popMe(this)">√𝘹</div>
+                <div class="interactive-bubble" style="animation-delay: 0.8s;" onclick="popMe(this)">∞</div>
+                <div class="interactive-bubble" style="animation-delay: 1.2s;" onclick="popMe(this)">∫</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: PREMIUM REGISTRATION -->
+    <div id="register" class="page-view">
+        <div class="form-container">
+            <h2 class="form-title">انضم لكوكب <span>الأستاذ محمود 🚀</span></h2>
+            <form onsubmit="event.preventDefault(); showPage('subscribe');">
+                <div class="form-group">
+                    <label>الاسم الكامل للعبقري (رباعي)</label>
+                    <input type="text" placeholder="اكتب اسمك هنا للشرف..." required>
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف الطالب الفعال</label>
+                    <input type="tel" placeholder="01xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف ولي الأمر الفعال</label>
+                    <input type="tel" placeholder="01xxxxxxxxx" required>
+                </div>
+                <button type="submit" class="btn-join" style="width: 100%; padding: 16px; font-size: 1.1rem;">تأكيد البيانات والانتقال الفوري للدفع 💳</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PAGE 3: THE 100 EGP PREMIUM GATE -->
+    <div id="subscribe" class="page-view">
+        <div class="form-container">
+            <h2 class="form-title">امتلك <span>مفاتيح الكورس 🪙</span></h2>
+            <div class="price-tag">⚡ سعر الاشتراك الشامل: 100 جنيه مصري فقط</div>
+            <form onsubmit="event.preventDefault(); alert('🚀 مبروك! تم إرسال إيصال التحويل بنجاح للأستاذ محمود. سيتم تفعيل حسابك كطالب ذهبي فوراً وتنبيهك على الواتساب!'); showPage('home');">
+                <div class="form-group">
+                    <label>وسيلة التحويل المعتمدة</label>
+                    <select required>
+                        <option value="vodafone">فودافون كاش - أونلاين</option>
+                        <option value="fawry">كود فوري المباشر</option>
+                        <option value="visa">البطاقات البنكية / الفيزا</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف المحول منه أو كود التأكيد</label>
+                    <input type="text" placeholder="أدخل رقم التحويل أو الإيصال..." required>
+                </div>
+                <button type="submit" class="btn-join" style="width: 100%; padding: 16px; background: linear-gradient(45deg, var(--neon-yellow), var(--neon-glow)); color: #000; font-weight: 800; font-size: 1.1rem;">تأكيد الدفع واشترك الآن ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Exclusive Mahmoud Signature Section -->
+    <div class="mahmoud-signature-card">
+        <h2 style="color: var(--neon-glow); margin-bottom: 12px; font-weight: 900;">👑 هندسة وتطوير المنصة</h2>
+        <p style="color: var(--text-light); font-size: 1.25rem; font-weight: 700; opacity: 0.9;">تم تخطيط وتطوير وهندسة هذا الموقع بالكامل بأحدث الأكواد فائقة السرعة<br><span style="color: var(--neon-pink); font-size: 1.4rem;">بواسطة الأستاذ محمود شخصياً 🧠✨</span></p>
+    </div>
+
+    <script>
+        // Smooth Router System
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Advanced Pop Synth Audio (No External files needed)
+        function popMe(element) {
+            if (element.classList.contains('popped')) return;
+            element.classList.add('popped');
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(450, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1300, audioCtx.currentTime + 0.12);
+                gainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+                oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.12);
+            } catch(e){}
+        }
+
+        // Premium Mathematical Starfall/Particle Engine
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        for(let i=0; i<50; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 12 + 12,
+                speedY: Math.random() * 0.5 + 0.1,
+                symbol: ['+', 'π', '√', '∞', 'x', '∫', 'Δ', 'Σ'][Math.floor(Math.random() * 8)]
+            });
+        }
+
+        function renderMatrixBackground() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(0, 242, 254, 0.08)";
+            ctx.font = "bold 16px monospace";
+            particles.forEach(p => {
+                p.y -= p.speedY; 
+                if(p.y < 0) p.y = canvas.height;
+                ctx.fillText(p.symbol, p.x, p.y);
+            });
+            requestAnimationFrame(renderMatrixBackground);
+        }
+        renderMatrixBackground();
+    </script>
+</body>
+</html>
